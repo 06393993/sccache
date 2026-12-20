@@ -2,7 +2,7 @@
 # Should match .rustfmt.toml
 edition = "2024"
 name = "sccache"
-rust-version = "1.95.0"
+rust-version = "1.91.0"
 version = "0.22.0"
 
 categories = ["command-line-utilities", "development-tools::build-utils"]
@@ -87,18 +87,14 @@ memchr = "2"
 memmap2 = "0.9.4"
 mime = "0.3"
 object = "0.40"
-opendal = { version = "0.60.0", optional = true, default-features = false }
-# Request signing needs a crypto provider, which opendal only selects by default.
-opendal-core = { version = "0.60.0", optional = true, default-features = false, features = [
-  "reqsign-default-crypto",
-] }
-opendal-http-transport-reqwest = { version = "0.60.0", optional = true }
-opendal-layer-logging = { version = "0.60.0", optional = true }
-opendal-layer-timeout = { version = "0.60.0", optional = true }
+opendal = { version = ">=0.59, <0.61", optional = true, default-features = false }
+opendal-http-transport-reqwest = { version = ">=0.59, <0.61", optional = true }
+opendal-layer-logging = { version = ">=0.59, <0.61", optional = true }
+opendal-layer-timeout = { version = ">=0.59, <0.61", optional = true }
 openssl = { version = "0.10.75", optional = true }
 rand = "0.8.4"
 regex = "1.10.3"
-reqsign-google = { version = "4.0", optional = true }
+reqsign-google = { version = ">=3.2, <5", optional = true }
 reqwest = { version = "0.13", features = [
   "json",
   "blocking",
@@ -209,14 +205,12 @@ all = [
 ]
 azure = [
   "opendal/services-azblob",
-  "dep:opendal-core",
   "opendal-layer-logging",
   "opendal-http-transport-reqwest",
   "reqwest",
 ]
 cos = [
   "opendal/services-cos",
-  "dep:opendal-core",
   "opendal-layer-logging",
   "opendal-http-transport-reqwest",
   "reqwest",
@@ -224,7 +218,6 @@ cos = [
 default = ["all"]
 gcs = [
   "opendal/services-gcs",
-  "dep:opendal-core",
   "opendal-layer-logging",
   "opendal-http-transport-reqwest",
   "reqsign-google",
@@ -241,7 +234,6 @@ memcached = ["opendal/services-memcached", "opendal-layer-logging"]
 native-zlib = []
 oss = [
   "opendal/services-oss",
-  "dep:opendal-core",
   "opendal-layer-logging",
   "opendal-http-transport-reqwest",
   "reqwest",
@@ -256,7 +248,6 @@ redis = [
 reqwest = ["dep:reqwest", "dep:webpki-root-certs"]
 s3 = [
   "opendal/services-s3",
-  "dep:opendal-core",
   "opendal-layer-logging",
   "opendal-http-transport-reqwest",
   "reqwest",
